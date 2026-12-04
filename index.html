@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ကားလက်မှတ်နှင့် ပါဆယ်စနစ်</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&display=swap');
+
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --accent: #0284c7;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --warning: #d97706;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans Myanmar', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding-bottom: 85px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 12px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            gap: 8px;
+        }
+
+        .header h1 {
+            font-size: 15.5px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .btn-backup {
+            background: rgba(255, 255, 255, 0.18);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 6px 10px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            line-height: 1.2;
+        }
+
+        .tabs {
+            display: flex;
+            background: white;
+            position: sticky;
+            top: 52px;
+            z-index: 99;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 9px 2px;
+            text-align: center;
+            font-size: 10.5px;
+            font-weight: 600;
+            color: var(--muted);
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            line-height: 1.35;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background-color: #f0fdfa;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 14px;
+            max-width: 660px;
+            margin: 0 auto;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 14px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        .card-title {
+            font-size: 14.5px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .form-group {
+            flex: 1;
+            margin-bottom: 12px;
+        }
+
+        .form-row .form-group {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--muted);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 13.5px;
+            background: #f8fafc;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            background: #ffffff;
+        }
+
+        /* Seat Map Grid */
+        .seat-legend {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 11.5px;
+            margin-bottom: 10px;
+            color: var(--muted);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dot {
+            width: 13px;
+            height: 13px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .bus-frame {
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 12px;
+        }
+
+        .driver-bar {
+            background: #e2e8f0;
+            color: #334155;
+            font-size: 11.5px;
+            font-weight: 700;
+            text-align: center;
+            padding: 6px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .seat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .seat-btn {
+            padding: 10px 4px;
+            border-radius: 8px;
+            border: 1px solid #94a3b8;
+            background: #ffffff;
+            color: #0f172a;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .seat-btn:nth-child(4n-2) {
+            margin-right: 10px;
+        }
+
+        .seat-btn.selected {
+            background: var(--primary);
+            border-color: var(--primary-dark);
+            color: white;
+        }
+
+        .seat-btn.booked {
+            background: #fee2e2;
+            border-color: #fca5a5;
+            color: #991b1b;
+            cursor: not-allowed;
+        }
+
+        .seat-btn.booked-deposit {
+            background: #fef3c7;
+            border-color: #fcd34d;
+            color: #92400e;
+            cursor: not-allowed;
+        }
+
+        /* Toggle Switch Containers */
+        .toggle-track {
+            position: relative;
+            display: flex;
+            background: #e2e8f0;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 4px;
+            user-select: none;
+        }
+
+        .toggle-thumb {
+            position: absolute;
+            top: 4px;
+            bottom: 4px;
+            left: 4px;
+            border-radius: 9px;
+            background: #ffffff;
+            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.14);
+            border: 1px solid #99f6e4;
+            transition: transform 0.22s ease, width 0.22s ease, background-color 0.22s ease;
+            z-index: 1;
+        }
+
+        .toggle-option {
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 9px 6px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted);
+            cursor: pointer;
+            text-align: center;
+            border-radius: 9px;
+            transition: color 0.2s ease;
+            line-height: 1.25;
+        }
+
+        .toggle-option.active {
+            color: var(--primary-dark);
+        }
+
+        .sub-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        .deposit-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 10px;
+            padding: 11px;
+            margin-bottom: 12px;
+            display: none;
+        }
+
+        .calc-box {
+            background: #f0fdfa;
+            border: 1px dashed var(--primary);
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        .calc-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .calc-row.total {
+            border-top: 1px solid #99f6e4;
+            padding-top: 6px;
+            margin-top: 6px;
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-sm {
+            padding: 4px 7px;
+            border-radius: 5px;
+            border: none;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .settle-panel {
+            background: #fffbeb;
+            border: 1px solid #f59e0b;
+            border-radius: 10px;
+            padding: 12px;
+            margin-top: 12px;
+            display: none;
+        }
+
+        .table-responsive { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+        th, td { padding: 9px 6px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+        th { background-color: #f8fafc; color: var(--muted); font-weight: 600; white-space: nowrap; }
+
+        .text-right { text-align: right; }
+        .text-center { text-align: center; }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .badge-seat { background: #e0f2fe; color: #0369a1; }
+        .badge-cash { background: #dcfce7; color: #15803d; }
+        .badge-pay { background: #ede9fe; color: #6d28d9; }
+        .badge-deposit { background: #fef3c7; color: #b45309; }
+        .badge-cod { background: #fee2e2; color: #b91c1c; }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 13px;
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        .stat-label { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+        .stat-val { font-size: 15.5px; font-weight: 700; color: var(--text); }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            z-index: 200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: 14px;
+            padding: 18px;
+            width: 100%;
+            max-width: 460px;
+            max-height: 88vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        }
+
+        .ticket-paper {
+            background: #f8fafc;
+            border: 1px dashed #64748b;
+            border-radius: 10px;
+            padding: 14px;
+            font-size: 12.5px;
+            line-height: 1.65;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 25px 10px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>🚌 ကားလက်မှတ်နှင့်<br>ပါဆယ်စနစ်</h1>
+        <div class="header-actions">
+            <button class="btn-backup" onclick="openBackupModal()">💾<br>Backup</button>
+            <button class="btn-backup" onclick="clearAllBookings()">အသစ်<br>စရန်</button>
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('tab1', this)">၁။ လက်မှတ်<br>ရောင်းရန်</button>
+        <button class="tab-btn" onclick="switchTab('tab2', this)">၂။ ရောင်းပြီး<br>စာရင်း</button>
+        <button class="tab-btn" onclick="switchTab('tab3', this)">၃။ ခရီးစဉ် &<br>ကားများ</button>
+        <button class="tab-btn" onclick="switchTab('tab4', this)">၄။ နေ့စဉ်<br>ရှင်းတမ်း</button>
+        <button class="tab-btn" onclick="switchTab('tab5', this)">၅။ ပါဆယ်<br>စာရင်း</button>
+    </div>
+
+    <!-- ==================== TAB 1: BOOKING ==================== -->
+    <div id="tab1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">ခရီးစဉ်နှင့် ရက်စွဲ ရွေးချယ်ရန်</div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>ခရီးစဉ် / ကား</label>
+                    <select id="book_route" onchange="onRouteOrDateChange()"></select>
+                </div>
+                <div class="form-group">
+                    <label>ခရီးသွားရက်စွဲ</label>
+                    <input type="date" id="book_date" onchange="onRouteOrDateChange()">
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+                <label>ထွက်ခွာချိန် / ယာဉ်အမှတ် / ယာဉ်မောင်း</label>
+                <input type="text" id="book_time_display" readonly style="background:#f1f5f9; font-weight:600; color:var(--primary-dark);">
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">
+                <span>ခုံနေရာ ရွေးချယ်ရန်</span>
+                <span style="font-size:12px; color:var(--primary);">ရွေးထား: <b id="selected_seats_label">-</b></span>
+            </div>
+
+            <div class="seat-legend">
+                <span class="legend-item"><i class="dot" style="background:#fff; border:1px solid #94a3b8;"></i> လွတ်</span>
+                <span class="legend-item"><i class="dot" style="background:var(--primary);"></i> ရွေးထား</span>
+                <span class="legend-item"><i class="dot" style="background:#fee2e2; border:1px solid #fca5a5;"></i> ရောင်းပြီး</span>
+                <span class="legend-item"><i class="dot" style="background:#fef3c7; border:1px solid #fcd34d;"></i> စရံ</span>
+            </div>
+
+            <div class="bus-frame">
+                <div class="driver-bar">🚘 ယာဉ်မောင်းခန်း / ရှေ့တံခါး</div>
+                <div id="seat_grid" class="seat-grid"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">ခရီးသည် အချက်အလက်</div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>ခရီးသည်အမည်</label>
+                    <input type="text" id="book_name" placeholder="အမည် ရိုက်ထည့်ပါ">
+                </div>
+                <div class="form-group">
+                    <label>ဆင်းမည့်နေရာ</label>
+                    <input type="text" id="book_dropoff" placeholder="ဥပမာ - အောင်မင်္ဂလာ">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>ဖုန်းနံပါတ်</label>
+                    <input type="tel" id="book_phone" placeholder="09...">
+                </div>
+                <div class="form-group">
+                    <label>မှတ်ပုံတင်နံပါတ် (NRC)</label>
+                    <input type="text" id="book_nrc" placeholder="ဥပမာ - 7/PĐN(N)1">
+                </div>
+            </div>
+
+            <div class="sub-box">
+                <label style="color:var(--primary-dark);">တက်မည့်နေရာ (ကားဂိတ်တွင် စီးမည်လား / လမ်းတွင် စီးမည်လား)</label>
+                <div id="pickup_toggle_track" class="toggle-track" style="margin-bottom:8px;">
+                    <div id="pickup_toggle_thumb" class="toggle-thumb"></div>
+                    <button type="button" id="pick_STATION" class="toggle-option active" onclick="setPickupType('STATION')">ကားဂိတ်တွင် စီးမည်</button>
+                    <button type="button" id="pick_WAYSIDE" class="toggle-option" onclick="setPickupType('WAYSIDE')">လမ်းတွင် စီးမည်</button>
+                </div>
+                <div id="wayside_input_wrap" style="display:none;">
+                    <label>လမ်းတွင် စီးမည့်နေရာ ရေးရန်</label>
+                    <input type="text" id="book_pickup_spot" placeholder="ဥပမာ - ပြည်မြို့အထွက်၊ လမ်းဆုံ" style="background:#ffffff;">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>ငွေပေးချေမှုအမျိုးအစား</label>
+                <div id="pay_toggle_track" class="toggle-track">
+                    <div id="pay_toggle_thumb" class="toggle-thumb"></div>
+                    <button type="button" id="pay_CASH" class="toggle-option active" onclick="setPayMethod('CASH')">လက်ငင်း</button>
+                    <button type="button" id="pay_KPAY_WAVE" class="toggle-option" onclick="setPayMethod('KPAY_WAVE')">KPay / Wave</button>
+                    <button type="button" id="pay_DEPOSIT" class="toggle-option" onclick="setPayMethod('DEPOSIT')">စရံ</button>
+                </div>
+            </div>
+
+            <div id="deposit_input_box" class="deposit-box">
+                <label style="color:#92400e;">ပေးသွင်းသည့် စရံငွေ (ကျပ်)</label>
+                <input type="number" id="book_deposit_amt" value="0" min="0" placeholder="စရံငွေ ရိုက်ထည့်ပါ" oninput="updateBookingCalc()" style="background:#ffffff;">
+                <div style="font-size:11.5px; color:#92400e; margin-top:5px;">
+                    လက်ကျန်ငွေ: <strong id="calc_balance_due">0 ကျပ်</strong>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>လျှော့ဈေး (စုစုပေါင်းမှ နှုတ်ရန် - ကျပ်)</label>
+                <input type="number" id="book_discount" value="0" min="0" oninput="updateBookingCalc()">
+            </div>
+
+            <div class="calc-box">
+                <div class="calc-row">
+                    <span>ခုံအရေအတွက်:</span>
+                    <strong id="calc_seat_count">0 ခုံ</strong>
+                </div>
+                <div class="calc-row">
+                    <span>တစ်ခုံနှုန်း:</span>
+                    <span id="calc_unit_price">0 ကျပ်</span>
+                </div>
+                <div class="calc-row">
+                    <span>လျှော့ဈေး:</span>
+                    <span id="calc_discount">0 ကျပ်</span>
+                </div>
+                <div class="calc-row">
+                    <span>ကောက်ခံရရှိငွေ (လက်ငင်း/KPay/စရံ):</span>
+                    <strong style="color:var(--success);" id="calc_collected">0 ကျပ်</strong>
+                </div>
+                <div class="calc-row total">
+                    <span>လက်မှတ်တန်ဖိုး စုစုပေါင်း:</span>
+                    <span id="calc_net_total">0 ကျပ်</span>
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="createBooking()">🎫 လက်မှတ်ဖြတ်မည်</button>
+        </div>
+    </div>
+
+    <!-- ==================== TAB 2: BOOKINGS LIST ==================== -->
+    <div id="tab2" class="tab-content">
+        <div class="card">
+            <div class="card-title"><span>ရောင်းပြီးသား လက်မှတ်စာရင်း</span></div>
+
+            <div class="form-group" style="margin-bottom:10px;">
+                <input type="text" id="booking_search" placeholder="🔍 အမည်၊ ဆင်းမည့်နေရာ၊ စီးမည့်နေရာ၊ ခုံ သို့မဟုတ် ဘောင်ချာ ရှာရန်..." oninput="renderBookingsList()">
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ဘောင်ချာ / ခုံ</th>
+                            <th>ခရီးသည် / တက်-ဆင်းနေရာ</th>
+                            <th class="text-right">ငွေစာရင်း</th>
+                            <th class="text-right">လုပ်ဆောင်ချက်</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookings_tbody"></tbody>
+                </table>
+            </div>
+
+            <div id="settle_balance_panel" class="settle-panel">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                    <strong id="settle_title" style="color:#92400e;"></strong>
+                    <button onclick="closeSettlePanel()" style="border:none; background:#fde68a; padding:2px 8px; border-radius:4px; font-size:11px; cursor:pointer;">ပိတ်ရန် ✕</button>
+                </div>
+                <div id="settle_info" style="font-size:12px; color:#78350f; margin-bottom:8px;"></div>
+                <div style="display:flex; gap:8px;">
+                    <input type="number" id="settle_pay_input" min="0" style="background:white;">
+                    <button class="btn-sm" style="background:var(--success); color:white; padding:0 12px; font-size:12px; white-space:nowrap;" onclick="confirmSettleBalance()">ကျန်ငွေရှင်းမည်</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TAB 3: ROUTES & BUSES ==================== -->
+    <div id="tab3" class="tab-content">
+        <div class="card">
+            <div class="card-title"><span>ခရီးစဉ် / ကားအသစ် ထည့်ရန်</span></div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>ခရီးစဉ်အမည်</label>
+                    <input type="text" id="new_route_name" placeholder="ဥပမာ - ပြည် - ရန်ကုန်">
+                </div>
+                <div class="form-group">
+                    <label>ထွက်ချိန်</label>
+                    <input type="text" id="new_route_time" placeholder="ဥပမာ - ၀၆:၃၀ နာရီ">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>ယာဉ်အမှတ် (ကားနံပါတ်)</label>
+                    <input type="text" id="new_route_plate" placeholder="ဥပမာ - YGN-7A/1234">
+                </div>
+                <div class="form-group">
+                    <label>ယာဉ်မောင်းအမည်</label>
+                    <input type="text" id="new_route_driver" placeholder="ဥပမာ - ကိုမောင်မောင်">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>လက်မှတ်ဈေးနှုန်း (ကျပ်)</label>
+                    <input type="number" id="new_route_price" placeholder="15000">
+                </div>
+                <div class="form-group">
+                    <label>စုစုပေါင်း ခုံအရေအတွက်</label>
+                    <input type="number" id="new_route_seats" value="40" min="8" max="60">
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="addRoute()">➕ ခရီးစဉ် ထည့်မည်</button>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span>လက်ရှိ ခရီးစဉ်နှင့် ကားများ</span></div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ခရီးစဉ် / ချိန်</th>
+                            <th>ကား / ယာဉ်မောင်း</th>
+                            <th class="text-center">ခုံ</th>
+                            <th class="text-right">ဈေးနှုန်း</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="routes_tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TAB 4: DAILY REPORT ==================== -->
+    <div id="tab4" class="tab-content">
+        <div class="card">
+            <div class="card-title"><span>ရှင်းတမ်း စစ်ထုတ်ရန်</span></div>
+            <div class="form-row" style="margin-bottom:0;">
+                <div class="form-group">
+                    <label>ရက်စွဲ</label>
+                    <input type="date" id="rep_date" onchange="renderReport()">
+                </div>
+                <div class="form-group">
+                    <label>ခရီးစဉ်</label>
+                    <select id="rep_route" onchange="renderReport()"></select>
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-grid">
+            <div class="stat-card">
+                <div class="stat-label">ရောင်းပြီး ခုံ / ပါဆယ်</div>
+                <div class="stat-val" id="rep_seat_count">0 ခုံ | 0 ခု</div>
+            </div>
+            <div class="stat-card" style="border-left-color: var(--success);">
+                <div class="stat-label">စုစုပေါင်း ဝင်ငွေ (လက်မှတ်+ပါဆယ်)</div>
+                <div class="stat-val" style="color:var(--success);" id="rep_total_rev">0 ကျပ်</div>
+            </div>
+            <div class="stat-card" style="border-left-color: var(--accent);">
+                <div class="stat-label">လက်မှတ်ဝင်ငွေ / ပါဆယ်ဝင်ငွေ</div>
+                <div class="stat-val" style="color:var(--accent);" id="rep_paid_rev">0 / 0</div>
+            </div>
+            <div class="stat-card" style="border-left-color: var(--warning);">
+                <div class="stat-label">စရံရငွေ / လက်ကျန်ငွေ</div>
+                <div class="stat-val" style="color:var(--warning);" id="rep_deposit_rev">0 / 0</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span>ခုံအလိုက် ခရီးသည်စာရင်း</span></div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ခုံ</th>
+                            <th>ခရီးသည် / တက်-ဆင်းနေရာ</th>
+                            <th>ငွေပေးချေမှု</th>
+                            <th class="text-right">ကောက်ခံရငွေ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rep_seat_tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TAB 5: PARCELS ==================== -->
+    <div id="tab5" class="tab-content">
+        <div class="card">
+            <div class="card-title"><span>ပါဆယ် / ကုန်ပစ္စည်းတင်ခ ထည့်ရန်</span></div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>ရက်စွဲ</label>
+                    <input type="date" id="pcl_date">
+                </div>
+                <div class="form-group">
+                    <label>တင်ပို့မည့် ခရီးစဉ်</label>
+                    <select id="pcl_route"></select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>ပို့သူအမည် / ဖုန်း</label>
+                    <input type="text" id="pcl_sender" placeholder="ဥပမာ - ကိုဖြိုး (09...)">
+                </div>
+                <div class="form-group">
+                    <label>လက်ခံသူအမည် / ဖုန်း</label>
+                    <input type="text" id="pcl_receiver" placeholder="ဥပမာ - မသီတာ (09...)">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>ပစ္စည်းအမျိုးအစား / အရေအတွက်</label>
+                    <input type="text" id="pcl_item" placeholder="ဥပမာ - စားသောက်ကုန် ၂ ဖာ">
+                </div>
+                <div class="form-group">
+                    <label>တင်ခငွေ (ကျပ်)</label>
+                    <input type="number" id="pcl_fee" placeholder="5000">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>ငွေပေးချေမှုအမျိုးအစား</label>
+                <div id="pcl_toggle_track" class="toggle-track">
+                    <div id="pcl_toggle_thumb" class="toggle-thumb"></div>
+                    <button type="button" id="pcl_pay_CASH" class="toggle-option active" onclick="setParcelPay('CASH')">လက်ငင်း</button>
+                    <button type="button" id="pcl_pay_KPAY_WAVE" class="toggle-option" onclick="setParcelPay('KPAY_WAVE')">KPay / Wave</button>
+                    <button type="button" id="pcl_pay_COD" class="toggle-option" onclick="setParcelPay('COD')">ရောက်မှရှင်း</button>
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="addParcel()">📦 ပါဆယ်စာရင်း သွင်းမည်</button>
+        </div>
+
+        <div class="card">
+            <div class="card-title">
+                <span>ပါဆယ်စာရင်းများ</span>
+                <span style="font-size:12px; color:var(--success);">တင်ခစုစုပေါင်း: <b id="pcl_total_fee">0</b> ကျပ်</span>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ဘောင်ချာ / ခရီးစဉ်</th>
+                            <th>ပို့သူ → လက်ခံသူ</th>
+                            <th>ပစ္စည်း / ငွေ</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="pcl_tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TICKET RECEIPT MODAL ==================== -->
+    <div id="ticket_modal" class="modal-backdrop">
+        <div class="modal-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <strong style="color:var(--primary-dark); font-size:15px;">🎫 ကားလက်မှတ် ဘောင်ချာ</strong>
+                <button onclick="closeTicketModal()" style="border:none; background:#e2e8f0; padding:4px 9px; border-radius:6px; cursor:pointer;">✕</button>
+            </div>
+            <div id="ticket_paper_content" class="ticket-paper"></div>
+            <div style="display:flex; gap:8px; margin-top:12px;">
+                <button class="btn-primary" onclick="copyTicketText()">📋 ဘောင်ချာ စာသား Copy ကူးမည်</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== BACKUP MODAL ==================== -->
+    <div id="backup_modal" class="modal-backdrop">
+        <div class="modal-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <strong style="color:var(--primary-dark); font-size:15px;">💾 Data Backup / Restore</strong>
+                <button onclick="closeBackupModal()" style="border:none; background:#e2e8f0; padding:4px 9px; border-radius:6px; cursor:pointer;">✕</button>
+            </div>
+            <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">
+                လက်ရှိ စာရင်းများကို သိမ်းဆည်းရန် Copy ကူးပါ (သို့မဟုတ်) Backup Data ထည့်၍ ပြန်လည်ထည့်သွင်းပါ။
+            </p>
+            <textarea id="backup_box" rows="5" style="font-size:11px; font-family:monospace;"></textarea>
+            <div style="display:flex; gap:8px; margin-top:10px;">
+                <button class="btn-primary" style="background:var(--success);" onclick="copyBackupData()">📋 Copy ကူးမည်</button>
+                <button class="btn-primary" style="background:var(--accent);" onclick="restoreBackupData()">📥 Restore တင်မည်</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const DEFAULT_ROUTES = [
+            { id: 'R1', name: 'ပြည် - ရန်ကုန် (Express)', time: '၀၆:၀၀ နာရီ', plate: 'BGO-4A/2210', driver: 'ကိုအောင်သူ', price: 15000, seats: 40 },
+            { id: 'R2', name: 'ရန်ကုန် - ပြည် (Express)', time: '၁၃:၀၀ နာရီ', plate: 'YGN-8B/5541', driver: 'ကိုကျော်စိုး', price: 15000, seats: 40 },
+            { id: 'R3', name: 'ရန်ကုန် - မန္တလေး (VIP)', time: '၁၉:၃၀ နာရီ', plate: 'MDY-2C/8890', driver: 'ကိုထွန်းနိုင်', price: 32000, seats: 28 }
+        ];
+
+        let routes = JSON.parse(localStorage.getItem('bus_routes_v2')) || JSON.parse(localStorage.getItem('bus_routes_v1')) || DEFAULT_ROUTES;
+        let bookings = JSON.parse(localStorage.getItem('bus_bookings_v3')) || [];
+        let parcels = JSON.parse(localStorage.getItem('bus_parcels_v1')) || [];
+        let selectedSeats = [];
+        let payMethod = 'CASH'; // CASH | KPAY_WAVE | DEPOSIT
+        let parcelPayMethod = 'CASH'; // CASH | KPAY_WAVE | COD
+        let pickupType = 'STATION'; // STATION | WAYSIDE
+        let settlingBookingId = null;
+        let lastTicketText = '';
+
+        window.onload = function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('book_date').value = today;
+            document.getElementById('rep_date').value = today;
+            document.getElementById('pcl_date').value = today;
+            populateRouteSelects();
+            onRouteOrDateChange();
+            syncAllToggles();
+            renderAll();
+        };
+
+        window.addEventListener('resize', syncAllToggles);
+
+        function syncToggleThumb(trackId, thumbId, activeIndex, totalCount) {
+            const track = document.getElementById(trackId);
+            const thumb = document.getElementById(thumbId);
+            if (!track || !thumb) return;
+            const innerWidth = track.clientWidth - 8;
+            const itemWidth = innerWidth / totalCount;
+            thumb.style.width = `${itemWidth}px`;
+            thumb.style.transform = `translateX(${activeIndex * itemWidth}px)`;
+        }
+
+        function syncAllToggles() {
+            const pickupIdx = pickupType === 'WAYSIDE' ? 1 : 0;
+            syncToggleThumb('pickup_toggle_track', 'pickup_toggle_thumb', pickupIdx, 2);
+
+            const payMap = { CASH: 0, KPAY_WAVE: 1, DEPOSIT: 2 };
+            syncToggleThumb('pay_toggle_track', 'pay_toggle_thumb', payMap[payMethod] ?? 0, 3);
+
+            const pclMap = { CASH: 0, KPAY_WAVE: 1, COD: 2 };
+            syncToggleThumb('pcl_toggle_track', 'pcl_toggle_thumb', pclMap[parcelPayMethod] ?? 0, 3);
+        }
+
+        function switchTab(tabId, btnEl) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btnEl.classList.add('active');
+            requestAnimationFrame(syncAllToggles);
+            renderAll();
+        }
+
+        function formatNum(num) {
+            return Number(num || 0).toLocaleString('en-US');
+        }
+
+        function saveStorage() {
+            localStorage.setItem('bus_routes_v2', JSON.stringify(routes));
+            localStorage.setItem('bus_bookings_v3', JSON.stringify(bookings));
+            localStorage.setItem('bus_parcels_v1', JSON.stringify(parcels));
+        }
+
+        function populateRouteSelects() {
+            const bookSel = document.getElementById('book_route');
+            const repSel = document.getElementById('rep_route');
+            const pclSel = document.getElementById('pcl_route');
+            const prevBook = bookSel.value;
+            const prevRep = repSel.value;
+            const prevPcl = pclSel.value;
+
+            const opts = routes.map(r => `<option value="${r.id}">${r.name} (${r.time})</option>`).join('');
+            bookSel.innerHTML = opts;
+            pclSel.innerHTML = opts;
+            repSel.innerHTML = `<option value="ALL">ခရီးစဉ် အားလုံး</option>` + opts;
+
+            if (prevBook && routes.some(r => r.id === prevBook)) bookSel.value = prevBook;
+            if (prevPcl && routes.some(r => r.id === prevPcl)) pclSel.value = prevPcl;
+            if (prevRep && (prevRep === 'ALL' || routes.some(r => r.id === prevRep))) repSel.value = prevRep;
+        }
+
+        function getCurrentRoute() {
+            const rid = document.getElementById('book_route').value;
+            return routes.find(r => r.id === rid) || routes[0];
+        }
+
+        function onRouteOrDateChange() {
+            selectedSeats = [];
+            const route = getCurrentRoute();
+            document.getElementById('book_time_display').value = route
+                ? `${route.time}  |  ကား: ${route.plate || '-'} (${route.driver || '-'})  |  တစ်ခုံ: ${formatNum(route.price)} ကျပ်`
+                : '-';
+            renderSeatMap();
+            updateBookingCalc();
+        }
+
+        function getBookedSeatMap(routeId, dateStr) {
+            const map = {};
+            bookings.forEach(b => {
+                if (!b.cancelled && b.routeId === routeId && b.date === dateStr) {
+                    (b.seats || []).forEach(s => {
+                        map[s] = b;
+                    });
+                }
+            });
+            return map;
+        }
+
+        function renderSeatMap() {
+            const route = getCurrentRoute();
+            const dateStr = document.getElementById('book_date').value;
+            const grid = document.getElementById('seat_grid');
+            if (!route) {
+                grid.innerHTML = '<div class="empty-state">ခရီးစဉ် ထည့်သွင်းပါ</div>';
+                return;
+            }
+
+            const bookedMap = getBookedSeatMap(route.id, dateStr);
+            let html = '';
+
+            for (let i = 1; i <= route.seats; i++) {
+                const seatNo = String(i).padStart(2, '0');
+                const booking = bookedMap[seatNo];
+                const isSelected = selectedSeats.includes(seatNo);
+
+                let cls = 'seat-btn';
+                let title = `ခုံ ${seatNo} (လွတ်)`;
+
+                if (booking) {
+                    cls += (booking.balanceDue || 0) > 0 ? ' booked-deposit' : ' booked';
+                    title = `ခုံ ${seatNo} - ${booking.passengerName} (${booking.dropoff || '-'})`;
+                } else if (isSelected) {
+                    cls += ' selected';
+                }
+
+                html += `<button type="button" class="${cls}" title="${title}" onclick="toggleSeat('${seatNo}', ${!!booking})">${seatNo}</button>`;
+            }
+
+            grid.innerHTML = html;
+            document.getElementById('selected_seats_label').innerText =
+                selectedSeats.length > 0 ? selectedSeats.join(', ') : '-';
+        }
+
+        function toggleSeat(seatNo, isBooked) {
+            if (isBooked) {
+                alert("ဤခုံနေရာသည် ရောင်းပြီးသား ဖြစ်ပါသည်။");
+                return;
+            }
+            if (selectedSeats.includes(seatNo)) {
+                selectedSeats = selectedSeats.filter(s => s !== seatNo);
+            } else {
+                selectedSeats.push(seatNo);
+                selectedSeats.sort((a, b) => Number(a) - Number(b));
+            }
+            renderSeatMap();
+            updateBookingCalc();
+        }
+
+        function setPickupType(type) {
+            pickupType = type;
+            document.getElementById('pick_STATION').className = 'toggle-option' + (type === 'STATION' ? ' active' : '');
+            document.getElementById('pick_WAYSIDE').className = 'toggle-option' + (type === 'WAYSIDE' ? ' active' : '');
+            syncToggleThumb('pickup_toggle_track', 'pickup_toggle_thumb', type === 'WAYSIDE' ? 1 : 0, 2);
+
+            document.getElementById('wayside_input_wrap').style.display = (type === 'WAYSIDE') ? 'block' : 'none';
+            if (type === 'WAYSIDE') {
+                document.getElementById('book_pickup_spot').focus();
+            }
+        }
+
+        function setPayMethod(method) {
+            payMethod = method;
+            const order = ['CASH', 'KPAY_WAVE', 'DEPOSIT'];
+            order.forEach((m, idx) => {
+                document.getElementById('pay_' + m).className = 'toggle-option' + (m === method ? ' active' : '');
+                if (m === method) {
+                    syncToggleThumb('pay_toggle_track', 'pay_toggle_thumb', idx, 3);
+                }
+            });
+
+            const depBox = document.getElementById('deposit_input_box');
+            const thumb = document.getElementById('pay_toggle_thumb');
+            if (method === 'DEPOSIT') {
+                thumb.style.background = '#fef3c7';
+                thumb.style.borderColor = '#f59e0b';
+                depBox.style.display = 'block';
+                const route = getCurrentRoute();
+                const discount = Math.max(0, parseFloat(document.getElementById('book_discount').value) || 0);
+                const net = Math.max(0, selectedSeats.length * (Number(route?.price) || 0) - discount);
+                const depInput = document.getElementById('book_deposit_amt');
+                if ((parseFloat(depInput.value) || 0) === 0 && net > 0) {
+                    depInput.value = Math.round(net * 0.5);
+                }
+            } else {
+                thumb.style.background = '#ffffff';
+                thumb.style.borderColor = '#99f6e4';
+                depBox.style.display = 'none';
+            }
+            updateBookingCalc();
+        }
+
+        function updateBookingCalc() {
+            const route = getCurrentRoute();
+            const unitPrice = route ? Number(route.price) || 0 : 0;
+            const count = selectedSeats.length;
+            const discount = Math.max(0, parseFloat(document.getElementById('book_discount').value) || 0);
+            const gross = count * unitPrice;
+            const net = Math.max(0, gross - discount);
+
+            let collected = net;
+            let balanceDue = 0;
+
+            if (payMethod === 'DEPOSIT') {
+                const rawDep = Math.max(0, parseFloat(document.getElementById('book_deposit_amt').value) || 0);
+                collected = Math.min(net, rawDep);
+                balanceDue = Math.max(0, net - collected);
+            }
+
+            document.getElementById('calc_seat_count').innerText = `${count} ခုံ`;
+            document.getElementById('calc_unit_price').innerText = `${formatNum(unitPrice)} ကျပ်`;
+            document.getElementById('calc_discount').innerText = `${formatNum(discount)} ကျပ်`;
+            document.getElementById('calc_collected').innerText = `${formatNum(collected)} ကျပ်`;
+            document.getElementById('calc_net_total').innerText = `${formatNum(net)} ကျပ်`;
+            document.getElementById('calc_balance_due').innerText = `${formatNum(balanceDue)} ကျပ်`;
+        }
+
+        function createBooking() {
+            const route = getCurrentRoute();
+            const date = document.getElementById('book_date').value;
+            const name = document.getElementById('book_name').value.trim();
+            const dropoff = document.getElementById('book_dropoff').value.trim();
+            const phone = document.getElementById('book_phone').value.trim();
+            const nrc = document.getElementById('book_nrc').value.trim();
+            const waysideSpot = document.getElementById('book_pickup_spot').value.trim();
+            const discount = Math.max(0, parseFloat(document.getElementById('book_discount').value) || 0);
+
+            if (!route || !date) {
+                alert("ခရီးစဉ်နှင့် ရက်စွဲ ရွေးချယ်ပါ။");
+                return;
+            }
+            if (selectedSeats.length === 0) {
+                alert("ခုံနေရာ အနည်းဆုံး ၁ ခုံ ရွေးချယ်ပါ။");
+                return;
+            }
+            if (!name) {
+                alert("ခရီးသည်အမည် ရိုက်ထည့်ပါ။");
+                return;
+            }
+            if (!dropoff) {
+                alert("ခရီးသည် ဆင်းမည့်နေရာ ရိုက်ထည့်ပါ။");
+                return;
+            }
+            if (pickupType === 'WAYSIDE' && !waysideSpot) {
+                alert("လမ်းတွင် စီးမည့်နေရာ ရိုက်ထည့်ပါ။");
+                return;
+            }
+
+            const bookedMap = getBookedSeatMap(route.id, date);
+            const conflict = selectedSeats.find(s => !!bookedMap[s]);
+            if (conflict) {
+                alert(`ခုံ ${conflict} မှာ ရောင်းပြီးသား ဖြစ်နေပါသည်။`);
+                renderSeatMap();
+                return;
+            }
+
+            const unitPrice = Number(route.price) || 0;
+            const gross = selectedSeats.length * unitPrice;
+            const netTotal = Math.max(0, gross - discount);
+
+            let collectedAmount = netTotal;
+            let balanceDue = 0;
+
+            if (payMethod === 'DEPOSIT') {
+                const rawDep = Math.max(0, parseFloat(document.getElementById('book_deposit_amt').value) || 0);
+                collectedAmount = Math.min(netTotal, rawDep);
+                balanceDue = Math.max(0, netTotal - collectedAmount);
+            }
+
+            const pickupLabel = pickupType === 'WAYSIDE' ? `လမ်း (${waysideSpot})` : 'ကားဂိတ်';
+            const voucherNo = 'TKT-' + String(bookings.length + 1).padStart(4, '0');
+
+            const newBooking = {
+                id: Date.now(),
+                voucherNo,
+                routeId: route.id,
+                routeName: route.name,
+                routeTime: route.time,
+                plate: route.plate || '-',
+                driver: route.driver || '-',
+                date,
+                seats: [...selectedSeats],
+                passengerName: name,
+                dropoff,
+                phone,
+                nrc,
+                pickupType,
+                pickupSpot: waysideSpot,
+                pickupLabel,
+                payMethod,
+                unitPrice,
+                discount,
+                collectedAmount,
+                balanceDue,
+                totalAmount: netTotal,
+                cancelled: false,
+                createdAt: new Date().toISOString()
+            };
+
+            bookings.unshift(newBooking);
+            saveStorage();
+
+            document.getElementById('book_name').value = '';
+            document.getElementById('book_dropoff').value = '';
+            document.getElementById('book_phone').value = '';
+            document.getElementById('book_nrc').value = '';
+            document.getElementById('book_pickup_spot').value = '';
+            document.getElementById('book_discount').value = '0';
+            document.getElementById('book_deposit_amt').value = '0';
+            selectedSeats = [];
+            setPickupType('STATION');
+            setPayMethod('CASH');
+
+            renderSeatMap();
+            updateBookingCalc();
+            renderAll();
+            showTicketModal(newBooking.id);
+        }
+
+        function getPayBadge(method, balanceDue = 0) {
+            if (balanceDue > 0) return '<span class="badge badge-deposit">စရံ (ကျန်ငွေရှိ)</span>';
+            if (method === 'KPAY_WAVE') return '<span class="badge badge-pay">KPay / Wave</span>';
+            if (method === 'DEPOSIT') return '<span class="badge badge-cash">စရံရှင်းပြီး</span>';
+            if (method === 'COD') return '<span class="badge badge-cod">ရောက်မှရှင်း</span>';
+            return '<span class="badge badge-cash">လက်ငင်း</span>';
+        }
+
+        function renderBookingsList() {
+            const tbody = document.getElementById('bookings_tbody');
+            const q = (document.getElementById('booking_search')?.value || '').trim().toLowerCase();
+
+            const list = bookings.filter(b => {
+                if (!q) return true;
+                return (
+                    b.voucherNo.toLowerCase().includes(q) ||
+                    b.passengerName.toLowerCase().includes(q) ||
+                    (b.dropoff || '').toLowerCase().includes(q) ||
+                    (b.pickupLabel || '').toLowerCase().includes(q) ||
+                    (b.phone || '').toLowerCase().includes(q) ||
+                    (b.nrc || '').toLowerCase().includes(q) ||
+                    (b.seats || []).join(',').toLowerCase().includes(q) ||
+                    b.routeName.toLowerCase().includes(q)
+                );
+            });
+
+            if (list.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="empty-state">လက်မှတ်စာရင်း မရှိသေးပါ</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = list.map(b => {
+                const seatsStr = (b.seats || []).join(', ');
+                const collected = b.collectedAmount !== undefined ? b.collectedAmount : b.totalAmount;
+                const bal = b.balanceDue || 0;
+                const pickupTxt = b.pickupLabel || (b.pickupType === 'WAYSIDE' ? `လမ်း (${b.pickupSpot || ''})` : 'ကားဂိတ်');
+
+                return `
+                    <tr style="${b.cancelled ? 'opacity:0.55; text-decoration:line-through;' : ''}">
+                        <td>
+                            <strong>${b.voucherNo}</strong><br>
+                            <span class="badge badge-seat">ခုံ: ${seatsStr}</span><br>
+                            <small style="color:var(--muted); font-size:10.5px;">${b.date}</small>
+                        </td>
+                        <td>
+                            <strong>${b.passengerName}</strong> ${getPayBadge(b.payMethod, bal)}<br>
+                            <small style="color:var(--primary-dark); font-weight:600;">စီး: ${pickupTxt} → ဆင်း: ${b.dropoff || '-'}</small><br>
+                            <small style="color:var(--muted);">NRC: ${b.nrc || '-'} | ${b.phone || '-'}</small>
+                        </td>
+                        <td class="text-right">
+                            <strong>${formatNum(collected)}</strong><br>
+                            ${bal > 0
+                                ? `<small style="color:var(--danger); font-weight:700;">ကျန်: ${formatNum(bal)}</small>`
+                                : `<small style="color:var(--muted);">စုစုပေါင်း: ${formatNum(b.totalAmount)}</small>`}
+                        </td>
+                        <td class="text-right" style="white-space:nowrap;">
+                            <button class="btn-sm" style="background:#e0f2fe; color:#0369a1;" onclick="showTicketModal(${b.id})">ဘောင်ချာ</button>
+                            ${!b.cancelled && bal > 0
+                                ? `<button class="btn-sm" style="background:#fef3c7; color:#92400e;" onclick="openSettlePanel(${b.id})">ငွေရှင်း</button>`
+                                : ''}
+                            ${!b.cancelled
+                                ? `<button class="btn-sm" style="background:#fee2e2; color:#dc2626;" onclick="cancelBooking(${b.id})">ပယ်ဖျက်</button>`
+                                : `<small style="color:var(--danger); font-weight:700;">ပယ်ဖျက်ပြီး</small>`}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openSettlePanel(id) {
+            const b = bookings.find(item => item.id === id);
+            if (!b || (b.balanceDue || 0) <= 0) return;
+            settlingBookingId = id;
+            document.getElementById('settle_title').innerText = `ကျန်ငွေရှင်းရန် — ${b.voucherNo} (${b.passengerName})`;
+            document.getElementById('settle_info').innerText = `လက်မှတ်တန်ဖိုး: ${formatNum(b.totalAmount)} ကျပ် | ပေးပြီး: ${formatNum(b.collectedAmount || 0)} ကျပ် | လက်ကျန်: ${formatNum(b.balanceDue)} ကျပ်`;
+            document.getElementById('settle_pay_input').value = b.balanceDue;
+            document.getElementById('settle_balance_panel').style.display = 'block';
+            document.getElementById('settle_pay_input').focus();
+        }
+
+        function closeSettlePanel() {
+            settlingBookingId = null;
+            document.getElementById('settle_balance_panel').style.display = 'none';
+        }
+
+        function confirmSettleBalance() {
+            if (!settlingBookingId) return;
+            const b = bookings.find(item => item.id === settlingBookingId);
+            if (!b) return;
+            const payAmt = Math.max(0, parseFloat(document.getElementById('settle_pay_input').value) || 0);
+            if (payAmt <= 0) {
+                alert("ပေးသွင်းမည့် ကျန်ငွေပမာဏ ရိုက်ထည့်ပါ။");
+                return;
+            }
+
+            const currentBal = b.balanceDue || 0;
+            const actualPay = Math.min(currentBal, payAmt);
+            b.collectedAmount = (b.collectedAmount || 0) + actualPay;
+            b.balanceDue = Math.max(0, currentBal - actualPay);
+
+            saveStorage();
+            closeSettlePanel();
+            renderSeatMap();
+            renderAll();
+            alert(`✅ ${b.voucherNo} အတွက် ကျန်ငွေ ${formatNum(actualPay)} ကျပ် ရှင်းလင်းပြီးပါပြီ။`);
+        }
+
+        function cancelBooking(id) {
+            if (!confirm("ဤလက်မှတ်ကို ပယ်ဖျက်ပြီး ခုံနေရာ ပြန်လွှတ်မှာ သေချာပါသလား?")) return;
+            const target = bookings.find(b => b.id === id);
+            if (target) {
+                target.cancelled = true;
+                if (settlingBookingId === id) closeSettlePanel();
+                saveStorage();
+                renderSeatMap();
+                renderAll();
+            }
+        }
+
+        function showTicketModal(id) {
+            const b = bookings.find(item => item.id === id);
+            if (!b) return;
+            const payText = b.payMethod === 'KPAY_WAVE' ? 'KPay / Wave' : (b.payMethod === 'DEPOSIT' ? 'စရံ' : 'လက်ငင်း');
+            const collected = b.collectedAmount !== undefined ? b.collectedAmount : b.totalAmount;
+            const bal = b.balanceDue || 0;
+            const pickupTxt = b.pickupLabel || (b.pickupType === 'WAYSIDE' ? `လမ်း (${b.pickupSpot || ''})` : 'ကားဂိတ်');
+
+            const text =
+`🚌 ကားလက်မှတ် ဘောင်ချာ
+ဘောင်ချာ: ${b.voucherNo}
+ရက်စွဲ: ${b.date} | ထွက်ချိန်: ${b.routeTime}
+ခရီးစဉ်: ${b.routeName}
+ယာဉ်အမှတ်: ${b.plate || '-'} | ယာဉ်မောင်း: ${b.driver || '-'}
+ခရီးသည်: ${b.passengerName}
+မှတ်ပုံတင် (NRC): ${b.nrc || '-'}
+ဖုန်းနံပါတ်: ${b.phone || '-'}
+စီးမည့်နေရာ: ${pickupTxt}
+ဆင်းမည့်နေရာ: ${b.dropoff || '-'}
+ခုံနံပါတ်: ${(b.seats || []).join(', ')} (${(b.seats || []).length} ခုံ)
+ငွေပေးချေမှု: ${payText}
+ပေးသွင်းငွေ: ${formatNum(collected)} ကျပ်
+လက်ကျန်ငွေ: ${formatNum(bal)} ကျပ်
+လက်မှတ်တန်ဖိုး စုစုပေါင်း: ${formatNum(b.totalAmount)} ကျပ်${b.cancelled ? '\n[ပယ်ဖျက်ထားသော လက်မှတ်]' : ''}`;
+
+            lastTicketText = text;
+            document.getElementById('ticket_paper_content').innerHTML = text.replace(/\n/g, '<br>');
+            document.getElementById('ticket_modal').style.display = 'flex';
+        }
+
+        function closeTicketModal() {
+            document.getElementById('ticket_modal').style.display = 'none';
+        }
+
+        function copyTicketText() {
+            navigator.clipboard?.writeText(lastTicketText);
+            alert("✅ ဘောင်ချာ စာသားကို Copy ကူးပြီးပါပြီ။");
+        }
+
+        // ==================== ROUTES ====================
+        function addRoute() {
+            const name = document.getElementById('new_route_name').value.trim();
+            const time = document.getElementById('new_route_time').value.trim() || '၀၇:၀၀ နာရီ';
+            const plate = document.getElementById('new_route_plate').value.trim() || '-';
+            const driver = document.getElementById('new_route_driver').value.trim() || '-';
+            const price = parseFloat(document.getElementById('new_route_price').value) || 0;
+            const seats = parseInt(document.getElementById('new_route_seats').value, 10) || 40;
+
+            if (!name || price <= 0) {
+                alert("ခရီးစဉ်အမည် နှင့် လက်မှတ်ဈေးနှုန်း မှန်ကန်စွာ ထည့်ပါ။");
+                return;
+            }
+
+            routes.push({
+                id: 'R_' + Date.now(),
+                name,
+                time,
+                plate,
+                driver,
+                price,
+                seats
+            });
+            saveStorage();
+
+            document.getElementById('new_route_name').value = '';
+            document.getElementById('new_route_time').value = '';
+            document.getElementById('new_route_plate').value = '';
+            document.getElementById('new_route_driver').value = '';
+            document.getElementById('new_route_price').value = '';
+
+            populateRouteSelects();
+            onRouteOrDateChange();
+            renderRoutesTable();
+        }
+
+        function deleteRoute(id) {
+            if (routes.length <= 1) {
+                alert("အနည်းဆုံး ခရီးစဉ် ၁ ခု ရှိနေရပါမည်။");
+                return;
+            }
+            if (!confirm("ဤခရီးစဉ်ကို ဖျက်မှာ သေချာပါသလား?")) return;
+            routes = routes.filter(r => r.id !== id);
+            saveStorage();
+            populateRouteSelects();
+            onRouteOrDateChange();
+            renderRoutesTable();
+        }
+
+        function renderRoutesTable() {
+            const tbody = document.getElementById('routes_tbody');
+            tbody.innerHTML = routes.map(r => `
+                <tr>
+                    <td><strong>${r.name}</strong><br><small style="color:var(--muted);">${r.time}</small></td>
+                    <td><strong>${r.plate || '-'}</strong><br><small style="color:var(--muted);">${r.driver || '-'}</small></td>
+                    <td class="text-center">${r.seats} ခုံ</td>
+                    <td class="text-right"><strong>${formatNum(r.price)}</strong></td>
+                    <td class="text-right">
+                        <button class="btn-sm" style="background:#fee2e2; color:#dc2626;" onclick="deleteRoute('${r.id}')">ဖျက်</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // ==================== PARCELS ====================
+        function setParcelPay(method) {
+            parcelPayMethod = method;
+            const order = ['CASH', 'KPAY_WAVE', 'COD'];
+            order.forEach((m, idx) => {
+                document.getElementById('pcl_pay_' + m).className = 'toggle-option' + (m === method ? ' active' : '');
+                if (m === method) {
+                    syncToggleThumb('pcl_toggle_track', 'pcl_toggle_thumb', idx, 3);
+                }
+            });
+        }
+
+        function addParcel() {
+            const date = document.getElementById('pcl_date').value;
+            const routeId = document.getElementById('pcl_route').value;
+            const route = routes.find(r => r.id === routeId) || routes[0];
+            const sender = document.getElementById('pcl_sender').value.trim();
+            const receiver = document.getElementById('pcl_receiver').value.trim();
+            const item = document.getElementById('pcl_item').value.trim();
+            const fee = Math.max(0, parseFloat(document.getElementById('pcl_fee').value) || 0);
+
+            if (!sender || !receiver || !item || fee <= 0) {
+                alert("ပို့သူ၊ လက်ခံသူ၊ ပစ္စည်းအမျိုးအစား နှင့် တင်ခငွေ ပြည့်စုံစွာ ထည့်ပါ။");
+                return;
+            }
+
+            const voucherNo = 'PCL-' + String(parcels.length + 1).padStart(4, '0');
+            parcels.unshift({
+                id: Date.now(),
+                voucherNo,
+                date,
+                routeId: route?.id || '',
+                routeName: route?.name || '-',
+                sender,
+                receiver,
+                item,
+                fee,
+                payMethod: parcelPayMethod
+            });
+
+            saveStorage();
+            document.getElementById('pcl_sender').value = '';
+            document.getElementById('pcl_receiver').value = '';
+            document.getElementById('pcl_item').value = '';
+            document.getElementById('pcl_fee').value = '';
+            setParcelPay('CASH');
+            renderAll();
+        }
+
+        function deleteParcel(id) {
+            if (!confirm("ဤပါဆယ်စာရင်းကို ဖျက်မှာ သေချာပါသလား?")) return;
+            parcels = parcels.filter(p => p.id !== id);
+            saveStorage();
+            renderAll();
+        }
+
+        function renderParcels() {
+            const tbody = document.getElementById('pcl_tbody');
+            let totalFee = 0;
+
+            if (parcels.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="empty-state">ပါဆယ်စာရင်း မရှိသေးပါ</td></tr>';
+                document.getElementById('pcl_total_fee').innerText = '0';
+                return;
+            }
+
+            tbody.innerHTML = parcels.map(p => {
+                const collected = p.payMethod !== 'COD' ? (Number(p.fee) || 0) : 0;
+                totalFee += collected;
+
+                return `
+                    <tr>
+                        <td>
+                            <strong>${p.voucherNo}</strong><br>
+                            <small style="color:var(--muted);">${p.routeName}</small><br>
+                            <small style="color:var(--muted); font-size:10.5px;">${p.date}</small>
+                        </td>
+                        <td>
+                            <strong>ပို့:</strong> ${p.sender}<br>
+                            <strong>ခံ:</strong> ${p.receiver}
+                        </td>
+                        <td>
+                            <strong>${p.item}</strong> ${getPayBadge(p.payMethod)}<br>
+                            <strong style="color:var(--success);">${formatNum(p.fee)} ကျပ်</strong>
+                        </td>
+                        <td class="text-right">
+                            <button class="btn-sm" style="background:#fee2e2; color:#dc2626;" onclick="deleteParcel(${p.id})">ဖျက်</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            document.getElementById('pcl_total_fee').innerText = formatNum(totalFee);
+        }
+
+        // ==================== DAILY REPORT ====================
+        function renderReport() {
+            const dateStr = document.getElementById('rep_date').value;
+            const routeFilter = document.getElementById('rep_route').value;
+
+            const activeBookings = bookings.filter(b =>
+                !b.cancelled &&
+                (!dateStr || b.date === dateStr) &&
+                (routeFilter === 'ALL' || b.routeId === routeFilter)
+            );
+
+            const filteredParcels = parcels.filter(p =>
+                (!dateStr || p.date === dateStr) &&
+                (routeFilter === 'ALL' || p.routeId === routeFilter)
+            );
+
+            let seatCount = 0;
+            let ticketCollected = 0;
+            let depositCollected = 0;
+            let totalBalanceDue = 0;
+            const seatRows = [];
+
+            activeBookings.forEach(b => {
+                const c = (b.seats || []).length;
+                const collected = b.collectedAmount !== undefined ? Number(b.collectedAmount) : Number(b.totalAmount || 0);
+                const bal = Number(b.balanceDue || 0);
+
+                seatCount += c;
+                ticketCollected += collected;
+                totalBalanceDue += bal;
+
+                if (b.payMethod === 'DEPOSIT') {
+                    depositCollected += collected;
+                }
+
+                const perSeat = c > 0 ? collected / c : 0;
+                const pickupTxt = b.pickupLabel || (b.pickupType === 'WAYSIDE' ? `လမ်း (${b.pickupSpot || ''})` : 'ကားဂိတ်');
+
+                (b.seats || []).forEach(s => {
+                    seatRows.push({
+                        seat: s,
+                        name: b.passengerName,
+                        pickupTxt,
+                        dropoff: b.dropoff || '-',
+                        payMethod: b.payMethod,
+                        balanceDue: bal,
+                        amount: perSeat
+                    });
+                });
+            });
+
+            let parcelCount = filteredParcels.length;
+            let parcelCollected = 0;
+            filteredParcels.forEach(p => {
+                if (p.payMethod !== 'COD') {
+                    parcelCollected += Number(p.fee) || 0;
+                }
+            });
+
+            const grandTotalRev = ticketCollected + parcelCollected;
+            seatRows.sort((a, b) => Number(a.seat) - Number(b.seat));
+
+            document.getElementById('rep_seat_count').innerText = `${seatCount} ခုံ | ${parcelCount} ခု`;
+            document.getElementById('rep_total_rev').innerText = `${formatNum(grandTotalRev)} ကျပ်`;
+            document.getElementById('rep_paid_rev').innerText = `${formatNum(ticketCollected)} / ${formatNum(parcelCollected)}`;
+            document.getElementById('rep_deposit_rev').innerText = `${formatNum(depositCollected)} / ${formatNum(totalBalanceDue)}`;
+
+            const tbody = document.getElementById('rep_seat_tbody');
+            if (seatRows.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="empty-state">ရွေးချယ်ထားသော ရက်စွဲ/ခရီးစဉ်တွင် စာရင်းမရှိပါ</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = seatRows.map(r => `
+                <tr>
+                    <td><span class="badge badge-seat">${r.seat}</span></td>
+                    <td>
+                        <strong>${r.name}</strong><br>
+                        <small style="color:var(--muted);">စီး: ${r.pickupTxt} → ဆင်း: ${r.dropoff}</small>
+                    </td>
+                    <td>${getPayBadge(r.payMethod, r.balanceDue)}</td>
+                    <td class="text-right"><strong>${formatNum(Math.round(r.amount))}</strong></td>
+                </tr>
+            `).join('');
+        }
+
+        // ==================== BACKUP & RESET ====================
+        function openBackupModal() {
+            const payload = JSON.stringify({ routes, bookings, parcels });
+            document.getElementById('backup_box').value = payload;
+            document.getElementById('backup_modal').style.display = 'flex';
+        }
+
+        function closeBackupModal() {
+            document.getElementById('backup_modal').style.display = 'none';
+        }
+
+        function copyBackupData() {
+            const box = document.getElementById('backup_box');
+            box.select();
+            navigator.clipboard?.writeText(box.value);
+            alert("✅ Backup Data ကို Copy ကူးပြီးပါပြီ။");
+        }
+
+        function restoreBackupData() {
+            try {
+                const raw = document.getElementById('backup_box').value.trim();
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed.routes) && parsed.routes.length > 0) routes = parsed.routes;
+                if (Array.isArray(parsed.bookings)) bookings = parsed.bookings;
+                if (Array.isArray(parsed.parcels)) parcels = parsed.parcels;
+                saveStorage();
+                populateRouteSelects();
+                onRouteOrDateChange();
+                renderAll();
+                closeBackupModal();
+                alert("✅ Backup Data ပြန်လည်ထည့်သွင်းပြီးပါပြီ။");
+            } catch (e) {
+                alert("Data ပုံစံ မှားယွင်းနေပါသည်။");
+            }
+        }
+
+        function clearAllBookings() {
+            if (!confirm("လက်မှတ်နှင့် ပါဆယ်စာရင်းများ အားလုံးကို ဖျက်မှာ သေချာပါသလား?")) return;
+            bookings = [];
+            parcels = [];
+            selectedSeats = [];
+            closeSettlePanel();
+            saveStorage();
+            renderSeatMap();
+            updateBookingCalc();
+            renderAll();
+        }
+
+        function renderAll() {
+            renderBookingsList();
+            renderRoutesTable();
+            renderParcels();
+            renderReport();
+        }
+    </script>
+</body>
+</html>
